@@ -1,0 +1,31 @@
+# Changes here will be overwritten by copier; edit the answers with `copier update --data`.
+# Answers copied into backlog/config.yml (labels, docs_dir, skill_dirs, claude_skill_links)
+# change there; agents and devcontainer follow this file.
+_commit: v0.16.3
+_src_path: gh:mkaiser/copier-agent-workflow
+actor_labels:
+- agent
+- agent-live
+- person
+agents:
+- claude-code
+claude_skill_links: stub
+cross_labels:
+- updates
+- upstream
+- security
+- observability
+devcontainer: false
+docs_dir: doc
+gate_command: bash dev/gate.sh
+own_devcontainer: false
+project_name: OneESP32ToRuleThemAll
+skill_dirs: []
+topic_labels:
+- heatpump
+- cooling
+- firmware
+- home-assistant
+- analytics
+- energy
+- docs

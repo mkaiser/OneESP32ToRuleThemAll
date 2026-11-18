@@ -1,0 +1,4 @@
+# Every text file LF in the repository and the checkout, also on Windows hosts
+# (core.autocrlf=true): the files are used in Linux containers, and a CRLF checkout shows
+# every file as modified there (copier-agent-workflow; written once, the project's own).
+* text=auto eol=lf

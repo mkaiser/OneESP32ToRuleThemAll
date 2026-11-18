@@ -1,0 +1,13 @@
+{
+    // Recommended by copier-agent-workflow (written once: the project owns it from here; copier
+    // never overwrites it): the agents' extensions, the Backlog.md board, Git Graph (the
+    // sessions' commits on the shared worktree), the Mermaid preview (diagrams in docs and the
+    // wiki) and Cline. VS Code offers to install them when the folder opens (also over Remote-SSH).
+    "recommendations": [
+        "anthropic.claude-code",
+        "ysamlan.vscode-backlog-md",
+        "mhutchie.git-graph",
+        "bierner.markdown-mermaid",
+        "saoudrizwan.claude-dev"
+    ]
+}
