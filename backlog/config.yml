@@ -1,0 +1,24 @@
+project_name: "OneESP32ToRuleThemAll"
+default_status: "Ready"
+statuses: ["Decision", "Go", "Hands", "Dependency", "Upstream-release", "Event", "On-demand", "Ready", "WIP", "Built", "Done", "Recurring"]
+labels: ["heatpump", "cooling", "firmware", "home-assistant", "analytics", "energy", "docs", "agent", "agent-live", "person", "updates", "upstream", "security", "observability", "recurring"]
+date_format: "yyyy-mm-dd"
+max_column_width: 20
+auto_open_browser: false
+default_port: 6420
+browser_hostname: "127.0.0.1"
+remote_operations: false
+auto_commit: false
+filesystem_only: false
+zero_padded_ids: 3
+bypass_git_hooks: false
+check_active_branches: false
+active_branch_days: 30
+task_prefix: "T"
+topic_labels: ["heatpump", "cooling", "firmware", "home-assistant", "analytics", "energy", "docs"]
+actor_labels: ["agent", "agent-live", "person"]
+docs_dir: "doc"
+claude_skill_links: "stub"
+skill_dirs: []
+nested_copies: []
+remove_when_forms: []

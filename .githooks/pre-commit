@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# pre-commit: the working method's checks (.agents/tools/precommit.sh, upstream). Written once
+# by copier-agent-workflow, then the project's: add its own checks here, keep the call.
+# Enabled by .agents/tools/setup.sh (core.hooksPath .githooks).
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+bash .agents/tools/precommit.sh

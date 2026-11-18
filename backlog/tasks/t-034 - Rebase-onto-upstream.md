@@ -1,0 +1,26 @@
+---
+id: T-034
+title: "Rebase onto upstream"
+status: Ready
+assignee: []
+created_date: '2026-12-02 12:00'
+labels: [firmware, agent-live, upstream]
+milestone: m-0
+dependencies: []
+ordinal: 500
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Rebase `ttf07-port` onto the 8 new commits of `upstream/master`, compile and flash-test.
+
+Upstream moved (seen 2026-12-02): `eb9b5a2` README, `c0c4723` LGPL-3.0 license with COPYRIGHT notice, `be9917a` `temperature_delta` for temperature differences (#405, #407: may touch templates the fork changed), `1955b0d` README WPL-A hierarchy and Grafana link, `5495321` THZ 5.5 eco EXV/superheat sensors, `e947c42` README links, `4c7bac5` SOL variants, `ded38d1` THZ 5.5 eco settings. Procedure: `dev/development.md` (*Update from upstream*: `git rebase upstream/master`, compile, flash-test); the plan of the series: [Upstream series](<../docs/doc-001 - Upstream-series.md>). The flash needs the maintainer's go; the rebased stack is force-pushed (`--force-with-lease`) only when the maintainer asks. Comes before T-002 (Upstream series review): the review should see the rebased series.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- 2026-12-03: fold the commit `fixup! Add TTF07 C knowledge base` (wiki links) into commit 12b when rebuilding the stack.
+- 2026-12-03: stack squashed (fixups into 12b, the fork-only docs commits into one) and rebased onto `upstream/master` (13 new commits; no conflicts); backup branch `backup/ttf07-port-2026-12-03`. Upstream's text `FEHLERMELDUNG` broke the names package: taken as text with 0 = "OK" (new first commit, shared code), the Antilegionellen guard now on `0x1388` (maintainer's decision and approval). Gate green (config + compile). Left: flash (maintainer's go), then check the new text entity and the Antilegionellen status; the dashboard still shows the old `sensor.warmepumpe_fehlermeldung` (T-012 (Dashboard after changes)); force-push when asked. Upstream targets (`thz504`, `ttf07`, `wpl25`) not compiled yet (T-002 (Upstream series review)).
+<!-- SECTION:NOTES:END -->

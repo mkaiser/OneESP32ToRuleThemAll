@@ -24,8 +24,8 @@ Every write the firmware makes to the TTF07 C / WPM3i, and who approved it. Rule
 
 | Write | When | Requested | Details |
 |---|---|---|---|
-| Kessel `0x0101` = `0x0100` (Antilegionellen EIN) and panel clock 00:58:00 (Kessel `0x0127`/`0x0126`/`0x0125` = 0 / `0x3A00` / 0) via `can_send_value` | 2026-11-22 18:34:00 / 18:34:03 | owner (T021, approved writes) | Kessel confirmed both; the disinfection started at 01:00 panel time ([heating control](heating-control.md#antilegionellen-run-2026-11-22-1834-nhz-fuses-on)) |
-| Clock reset ("Synchronize Time") and Kessel `0x0101` = 0 (Antilegionellen AUS) | 2026-11-22 19:26:41 / 19:26:46 | owner (T021) | after the run ended by itself; Kessel confirmed 19:26 and 0 |
+| Kessel `0x0101` = `0x0100` (Antilegionellen EIN) and panel clock 00:58:00 (Kessel `0x0127`/`0x0126`/`0x0125` = 0 / `0x3A00` / 0) via `can_send_value` | 2026-11-22 18:34:00 / 18:34:03 | owner (the Antilegionellen test run, approved writes) | Kessel confirmed both; the disinfection started at 01:00 panel time ([heating control](heating-control.md#antilegionellen-run-2026-11-22-1834-nhz-fuses-on)) |
+| Clock reset ("Synchronize Time") and Kessel `0x0101` = 0 (Antilegionellen AUS) | 2026-11-22 19:26:41 / 19:26:46 | owner (the same test run) | after the run ended by itself; Kessel confirmed 19:26 and 0 |
 | Kessel `0x0101` = 0 (Antilegionellen setting off) via the ESP action `can_send_value` | 2026-11-22 05:26:42 | owner ("switch legionellen off") | Kessel confirmed 0; the running disinfection did not stop |
 | Programmschalter "Bereitschaft", then back to "Eco" (HA select) | 2026-11-22 05:40:18 / 05:41:55 | owner ("try to end it by software") | ended the hot water run; Eco restored by Claude to the previous value |
 | FEK emulation settings: Komfort 23.0 → 21.5 °C, Eco 19.5, Steigung 0.26, Betriebsart Eco → Komfort; Heizungssteuerung "FEK Emulation" | 2026-11-21 20:19–22:11 | owner | after the overnight failure of 2026-11-20/21; Eco 21.5 set by the owner |
