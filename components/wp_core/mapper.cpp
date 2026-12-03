@@ -75,7 +75,8 @@ constexpr IdTextEntry kErrorMap[] = {{0x0000, "OK"},
                                      {0x3c00, "Inverterfehler"}};
 #else
 // WPL / TTF error codes
-constexpr IdTextEntry kErrorMap[] = {{0x0002, "Schuetz klebt"},
+constexpr IdTextEntry kErrorMap[] = {{0x0000, "OK"},
+                                     {0x0002, "Schuetz klebt"},
                                      {0x0003, "ERR HD-SENSOR"},
                                      {0x0004, "Hochdruck"},
                                      {0x0005, "Verdampferfuehler"},
