@@ -95,6 +95,9 @@ answers (`22 00 04 00 F4` = 24.4 °C) the lag is gone (owner, 10:59;
 After a reboot or flash of the ESP, the WPM3i keeps HK1 reserved for the old registration: HK1 reads stay unanswered,
 the check shows "Prüfung läuft" until the next presence check releases HK1 (≤ 8 min), then the emulation registers
 again (2026-11-16: flash 10:51, released 10:56:00, registered 10:56:19). The compressor kept running.
+While emulating nobody answers the ESP's own HK1 reads, so "Heizen Komfort Temperatur", "Steigung HK1", "Raumeinfluss" and the
+FEK2 room values stay unknown unless a read got through right after the boot (flash 2026-12-31 07:42: only the Eco temperature
+did; registered 07:43:52). The emulation has settings of its own and does not use them.
 
 ## Test 2026-11-16: emulation with flow setpoint (passed)
 
