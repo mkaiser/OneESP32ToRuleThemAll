@@ -9,14 +9,12 @@ sensor:
     update_interval: never
     state_class: "measurement"
     filters:
-      - or:
-        - throttle: 15min
-        - delta: 0.5
       - clamp:
           min_value: 1
           max_value: 10
           ignore_out_of_range: true
-      - median:
+      # Input and output are received one after the other: publish once both are in.
+      - debounce: 5s
     lambda: |-
         float energy_in = id(${input_property}).state;
         float energy_out = id(${output_property}).state;
