@@ -61,8 +61,8 @@ The one installation this fork runs on. See also: [CAN bus](can-bus.md), [Writes
   counters are calculated too (WPM 3 manual: not for billing). HA's hourly history before the change is recalculated.
 - "Leistung Verdichter" checked on 2026-12-31 against the fall of the house load at three stops: within 2 % (heating 1668 / 1679 W and
   1658 / 1674 W, hot water 2920 / 2880 W, meter / "Leistung Summe").
-- "COP … Tag" = heat / electricity of the day, published 5 s after the readings (checked for heating on 2027-01-01, seven values; hot water open:
-  T-038 (Daily COP lag)). Early in the day it swings: small energies.
+- "COP … Tag" = heat / electricity of the day, published 5 s after the readings (checked on 2027-01-01 for heating and
+  hot water). Early in the day it swings: small energies.
 - After a boot the seven "Heizprogramm" texts and "Heizen Eco Temperatur" can stay unknown: HK1 answers them only while the FEK emulation is off,
   so it depends on whether they are read before it starts (read after the flash of 2026-12-31 07:42, not after that of 2027-01-01 01:06). Display only.
 - "Leistung Summe" includes "Leistung NHZ" since 2026-11-22 22:01 (before: compressor only, Heizen + Warmwasser).
