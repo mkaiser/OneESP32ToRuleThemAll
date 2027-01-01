@@ -69,4 +69,6 @@ Shared code: the behaviour of upstream's other models changes, so a commit of it
 - 2027-01-01 13:00 CET: session closed, the session job for 17:13 is gone. Left, read-only, after the next hot water run (recorder keeps 10 days): each value of `sensor.heatpump_cop_warmwasser_tag`
   = `sensor.heatpump_warmeertrag_warmwasser_tag` / `sensor.heatpump_el_energieaufnahme_warmwasser_tag` at that moment, 5 s after the readings; and the two hot water totals rise with
   the day counters. Passed: archive, and ask the maintainer whether T-014 (Daily COP check) is still needed. Committed locally; push: ask.
+- 2027-01-01 19:54 CET: hot water confirmed: run 13:53 to 14:47, COP 3.048 = 8.082 / 2.652 kWh, published 15:04:07, 5.0 s after the readings; the two totals rose by the same
+  2.65 and 8.08 kWh. All heating values of the day equal heat / electricity too. Done, archived.
 <!-- SECTION:NOTES:END -->
