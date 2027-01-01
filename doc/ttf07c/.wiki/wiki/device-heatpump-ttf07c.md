@@ -59,6 +59,12 @@ The one installation this fork runs on. See also: [CAN bus](can-bus.md), [Writes
   2026): 1.61 kW at 28-32 °C, 1.68 at 32-36, 1.94 at 36-40, 2.48 at 48-52, 2.91 at 56-60; the 230 W were 220 to 275 W for heating in
   every month measured in 2026. The register jumped on 2025-12-29 and 2026-08-19/23 at unchanged power. The heat pump's kWh
   counters are calculated too (WPM 3 manual: not for billing). HA's hourly history before the change is recalculated.
+- "Leistung Verdichter" checked on 2026-12-31 against the fall of the house load at three stops: within 2 % (heating 1668 / 1679 W and
+  1658 / 1674 W, hot water 2920 / 2880 W, meter / "Leistung Summe").
+- "COP … Tag" = heat / electricity of the day, published 5 s after the readings (checked for heating on 2027-01-01, seven values; hot water open:
+  T-038 (Daily COP lag)). Early in the day it swings: small energies.
+- After a boot the seven "Heizprogramm" texts and "Heizen Eco Temperatur" can stay unknown: HK1 answers them only while the FEK emulation is off,
+  so it depends on whether they are read before it starts (read after the flash of 2026-12-31 07:42, not after that of 2027-01-01 01:06). Display only.
 - "Leistung Summe" includes "Leistung NHZ" since 2026-11-22 22:01 (before: compressor only, Heizen + Warmwasser).
   The El Energieaufnahme registers (and so "Energie Summe kWh") do not count the backup heater: in the
   Antilegionellen run of 2026-11-22 18:36 "Warmwasser Tag" rose 1.29 kWh while the NHZ alone drew ~3 kWh on the grid
