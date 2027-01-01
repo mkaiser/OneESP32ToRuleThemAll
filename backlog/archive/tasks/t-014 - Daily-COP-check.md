@@ -22,3 +22,9 @@ The template (`yaml/templates/wp_cop.yaml`) clamps to 1–10 and publishes 5 s a
 
 Trigger: monthly (`due_date`; the old list gave no interval).
 <!-- SECTION:DESCRIPTION:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- 2027-01-01: dropped by the maintainer: the filter is fixed and confirmed for heating and hot water (T-038 (Daily COP lag)).
+<!-- SECTION:NOTES:END -->
