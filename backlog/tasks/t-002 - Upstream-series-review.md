@@ -9,7 +9,7 @@ labels:
   - person
   - upstream
 milestone: m-3
-dependencies: [T-034]
+dependencies: []
 requires:
   - "go: the maintainer reviews the series"
 ---

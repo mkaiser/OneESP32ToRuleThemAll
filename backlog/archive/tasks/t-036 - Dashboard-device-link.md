@@ -22,3 +22,9 @@ tile with `tap_action: navigate`. The example export (`doc/ttf07c/dashboard-exam
 with another device id: there the link needs a form that works without the id (or a comment saying what to put in).
 Then the export and screenshots per T-012 (Dashboard after changes).
 <!-- SECTION:DESCRIPTION:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- 2027-01-01 13:00 CET: button "Geräteseite (ESPHome)" in the section "Gerät" of the view Diagnose, live (backup in the house's `backups/2027-01-01-dashboard-warmepumpe.json`); the example dashboard re-exported, its link goes to the ESPHome integration page (no device id). Screenshots: with T-027 (Dashboard screenshots).
+<!-- SECTION:NOTES:END -->

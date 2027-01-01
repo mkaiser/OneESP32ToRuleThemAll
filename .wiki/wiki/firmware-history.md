@@ -40,7 +40,8 @@ Decisions:
 - Detailed CAN logging re-implemented on upstream's code (optional sender ID parameter for `processCanMessage`).
 
 Dropped or changed compared to the old firmware:
-- COP uses upstream's filtering, not the fixed median window.
+- COP: only the 1–10 limit and a 5 s wait until heat and electricity are both in (`yaml/templates/wp_cop.yaml`). Upstream's bare `median` publishes every
+  fifth value only, so the daily COP was off by days.
 - Time sync: weekly (Sunday 03:05, HA time), not daily via SNTP; it now also sends the seconds.
 - The cooling switch no longer writes "off" at boot (`restore_mode: DISABLED`).
 - "Einphasiger Betrieb" is a binary sensor (bool property).

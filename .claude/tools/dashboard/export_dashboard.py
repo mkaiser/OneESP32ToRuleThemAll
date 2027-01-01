@@ -9,7 +9,9 @@ Cards wrapped in custom:restriction-card (the live dashboard's hold-to-unlock lo
 unwrapped: the inner card takes the wrapper's place and its grid_options. --keep-locks keeps them.
 
 Every entity of the heat pump's ESPHome device is renamed to "<domain>.warmepumpe_<slug of its name>", the ID a
-fresh install with the friendly name "Wärmepumpe" gets. Entities from elsewhere can be mapped with --map.
+fresh install with the friendly name "Wärmepumpe" gets. Entities from elsewhere can be mapped with --map, texts (titles,
+names) replaced with --text. A link to a device page (its ID exists only in one installation) becomes the link to the
+ESPHome integration's page, which lists the devices.
 
 Usage:
   python3 export_dashboard.py dashboard.json registry.json --device-entity climate.<any entity of the device> \
@@ -66,6 +68,7 @@ def main() -> None:
     parser.add_argument("registry")
     parser.add_argument("--device-entity", required=True, help="any entity ID of the heat pump's ESPHome device")
     parser.add_argument("--map", action="append", default=[], help="old=new for entities outside the device")
+    parser.add_argument("--text", action="append", default=[], help="old=new for a whole text (title, name) of a card")
     parser.add_argument("--keep-locks", action="store_true", help="keep custom:restriction-card wrappers")
     args = parser.parse_args()
 
@@ -94,6 +97,12 @@ def main() -> None:
     if duplicates:
         sys.exit(f"two entities map to the same ID: {', '.join(sorted(duplicates))}")
 
+    for item in args.text:
+        old, new = (json.dumps(part, ensure_ascii=False) for part in item.split("=", 1))
+        if old not in text:
+            sys.exit(f"--text: {old} is not in the dashboard")
+        text = text.replace(old, new)
+    text = re.sub(r"/config/devices/device/[0-9a-f]+", "/config/integrations/integration/esphome", text)
     text = entity.sub(lambda match: f'"{mapping[match.group(1)]}"', text)
     sys.stdout.write(HEADER + yaml.safe_dump(json.loads(text), allow_unicode=True, sort_keys=False, width=120))
 

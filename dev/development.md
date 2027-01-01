@@ -73,6 +73,16 @@ register; `--unknown`, `--changes`, `--csv`, `--gaps`, `--exclude HH:MM-HH:MM`).
 After a change that adds, renames or removes entities: update `lovelace.dashboard_warmepumpe`, re-export
 `doc/ttf07c/dashboard-example/ttf07_wpm3i_dashboard.yaml` with `.claude/tools/dashboard/export_dashboard.py`, retake
 `doc/ttf07c/images/` with `.claude/tools/dashboard/take_screenshots.py` ([screenshots](../doc/ttf07c/.wiki/wiki/screenshots.md)).
+The live dashboard's 7-day COP (`sensor.warmepumpe_cop_*_7_tage`) exists only in the maintainer's Home Assistant; the export shows the daily
+COP instead:
+```bash
+python3 .claude/tools/dashboard/export_dashboard.py dashboard.json registry.json --device-entity number.heatpump_verdichter_stillstand \
+  --map button.press=button.press --map sensor.temperatur_haus_mittel=sensor.HOUSE_TEMPERATURE \
+  --map sensor.warmepumpe_cop_heizen_7_tage=sensor.warmepumpe_cop_heizen_tag \
+  --map sensor.warmepumpe_cop_warmwasser_7_tage=sensor.warmepumpe_cop_warmwasser_tag \
+  --text "COP Heizen 7 Tage=COP Heizen heute" --text "COP WW 7 Tage=COP WW heute" --text "COP 7 Tage=COP" \
+  --text "COP (7 Tage)=COP pro Tag" > doc/ttf07c/dashboard-example/ttf07_wpm3i_dashboard.yaml
+```
 
 ## Commits
 

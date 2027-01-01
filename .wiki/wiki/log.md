@@ -47,3 +47,7 @@ day holds two days. Source: `doc/ttf07c/.wiki/wiki/sources/2026-12-06-energy-tot
 ## 2026-12-31 decision: energy totals fed on reception
 Upstream's templates publish only rising values, which would have stopped the TTF07 C's energy totals at midnight. Fixed in the
 device file, not in the shared templates. Details: [firmware history](firmware-history.md).
+
+## 2026-12-31 decision: COP filter
+`debounce: 5s` replaces throttle, delta and `median` in the shared `wp_cop.yaml`: the median let only every fifth value through. Details:
+[firmware history](firmware-history.md).
