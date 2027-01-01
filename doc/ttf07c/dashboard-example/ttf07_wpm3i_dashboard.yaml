@@ -209,7 +209,7 @@ views:
       period: day
       chart_type: line
       stat_types:
-      - max
+      - mean
       days_to_show: 30
       grid_options:
         columns: full
@@ -664,6 +664,16 @@ views:
     - type: heading
       heading: Gerät
       icon: mdi:chip
+    - type: button
+      name: Geräteseite (ESPHome)
+      icon: mdi:open-in-app
+      icon_height: 32px
+      show_state: false
+      tap_action:
+        action: navigate
+        navigation_path: /config/integrations/integration/esphome
+      grid_options:
+        columns: full
     - type: entities
       entities:
       - entity: binary_sensor.warmepumpe_fek_installiert
