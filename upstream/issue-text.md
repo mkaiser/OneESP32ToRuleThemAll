@@ -1,6 +1,20 @@
 # Upstream PR texts (fork only)
 
-Ready to paste. Open from `mkaiser:ttf07-port` against `kr0ner:master`. Order: PR 1 → PR 2a (independent) → PR 2b.
+Ready to paste. Open from `mkaiser:ttf07-port` against `kr0ner:master`. Order: PR 1 → PR 2a (independent) → PR 2b; PR 0b any time.
+
+---
+
+## PR 0b
+
+**Title:** Publish COP once both energy values are in
+
+`wp_cop` used `median` without options, which publishes only every fifth value, so a daily COP could be days old. Input
+and output energy also arrive one after the other, so a result could mix a new value with an old one.
+
+Now: `debounce: 5s`, one result after both values are in. The 1–10 range filter stays, no entity changes. Affects all
+models that use `wp_cop`.
+
+**Tested** on a TTF07 C with WPM3i: daily heating COP equals heat ÷ electricity, published 5 s after the readings.
 
 ---
 

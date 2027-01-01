@@ -21,6 +21,7 @@ sensors, as separate packages later); upstream's `ttf07.yaml` is **not replaced*
 | # | Commit | PR |
 |---|---|---|
 | 0 | Map error code 0 to OK for WPL and TTF models | 0 |
+| 0b | Publish COP once both energy values are in | 0b |
 | 1 | Add detailed CAN message logging | 1 |
 | 2 | Add CanNode Bedienteil and apply control panel writes at once | 1 |
 | 3 | Analytics: publish under the entity id | 1 |
@@ -47,6 +48,8 @@ from a fork show the earlier commits until those are merged: say so in the text)
 
 - **PR 0, error code 0 (0).** A fix of upstream's error-code mapping on its own: the WPL/TTF table lacked 0, so
   `FEHLERMELDUNG` showed "Unknown" without an error. Independent of the other PRs.
+- **PR 0b, COP filter (0b).** A fix of its own for all models: the COP was published from one new and one old energy value,
+  and the median filter let only every fifth result through. Independent of the other PRs.
 - **PR 1, shared code (1–7).** No behaviour change for other heat pumps; every new template parameter defaults to the
   old behaviour. Mention in the text: "Message received" moves from INFO to DEBUG (commit 1).
 - **PR 2a, `ttf07_base.yaml` (8).** Pure refactor, independent of PR 1. Proof for the description: `esphome config`

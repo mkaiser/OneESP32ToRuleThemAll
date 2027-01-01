@@ -88,9 +88,10 @@ python3 .claude/tools/dashboard/export_dashboard.py dashboard.json registry.json
 
 `ttf07-port` is a stack of topic commits on top of upstream `master`, so it can go upstream as is
 ([Upstream series](<../backlog/docs/doc-001 - Upstream-series.md>)). Commits 1–7 are PR 1 (shared code), 8 is PR 2a (TTF07 refactor, no
-entity change), 9–12 PR 2b (TTF07 C); 0 is a fix of its own (PR 0):
+entity change), 9–12 PR 2b (TTF07 C); 0 and 0b are fixes of their own (PR 0, PR 0b):
 
 0. Map error code 0 to OK for WPL and TTF models (`mapper.cpp`: upstream's WPL/TTF table lacked 0)
+0b. Publish COP once both energy values are in (`wp_cop.yaml`; on top of the stack until the next squash)
 1. Add detailed CAN message logging
 2. Add CanNode Bedienteil and apply control panel writes at once
 3. Analytics: publish under the entity id

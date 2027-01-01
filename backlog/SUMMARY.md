@@ -30,7 +30,7 @@ Waiting (see [Waiting](#waiting)): Decision 1, On-demand 1, Go 6, Dependency 2, 
 
 | Task | State | Waits on | Unblocks | Claimed | Updated | Labels | What | Depends on | Needs |
 |---|---|---|---|---|---|---|---|---|---|
-| [T-002 (Upstream series review)](tasks/t-002%20-%20Upstream-series-review.md) | Go |  | 2 |  | 2026-12-02 | firmware, person, upstream | Review the series of 15 upstream commits before the PRs are opened. |  | go: the maintainer reviews the series |
+| [T-002 (Upstream series review)](tasks/t-002%20-%20Upstream-series-review.md) | Go |  | 2 |  | 2026-12-02 | firmware, person, upstream | Review the series of 16 upstream commits before the PRs are opened. |  | go: the maintainer reviews the series |
 | [T-009 (Upstream PRs)](tasks/t-009%20-%20Upstream-PRs.md) | Dependency | 1 | 1 |  | 2026-12-02 | firmware, person, upstream | Open the upstream PRs 1 → 2a → 2b and the follow-ups. | T-002 (Upstream series review) | event: kr0ner's answer on the doc/ folder |
 | [T-010 (English names package)](tasks/t-010%20-%20English-names-package.md) | On-demand | 2 |  |  | 2026-12-02 | firmware, agent, upstream | Offer an English names package `yaml/names/ttf07_wpm3i_en.yaml` for new installs. | T-009 (Upstream PRs) | on-demand: kr0ner wants it |
 
@@ -101,7 +101,7 @@ Waiting (see [Waiting](#waiting)): Decision 1, On-demand 1, Go 6, Dependency 2, 
 
 | Task | State | Waits on | Unblocks | Claimed | Updated | Labels | What | Depends on | Needs |
 |---|---|---|---|---|---|---|---|---|---|
-| [T-014 (Daily COP check)](tasks/t-014%20-%20Daily-COP-check.md) | Recurring, due 2027-01-04 |  |  |  | 2026-12-02 | energy, agent-live, recurring | Check that the daily COP with upstream's filtering still makes sense. |  |  |
+| [T-014 (Daily COP check)](tasks/t-014%20-%20Daily-COP-check.md) | Recurring, due 2027-01-04 |  |  |  | 2026-12-02 | energy, agent-live, recurring | Check that the daily COP still equals the day's heat divided by its electricity. |  |  |
 
 ### docs
 
@@ -109,7 +109,7 @@ Waiting (see [Waiting](#waiting)): Decision 1, On-demand 1, Go 6, Dependency 2, 
 |---|---|---|---|---|---|---|---|---|---|
 | [T-028 (Method and tool updates)](tasks/t-028%20-%20Method-and-tool-updates.md) | Recurring, due 2027-01-04 |  |  |  | 2026-12-02 | docs, agent, recurring | Run the skill copier-agent-workflow-update: a newer copier-agent-workflow tag, then the tools `setup.sh` installs (they run here, changelogs since the versions noted below). |  |  |
 | [T-030 (Doc round)](tasks/t-030%20-%20Doc-round.md) | Recurring, due 2026-12-21 |  |  |  | 2026-12-02 | docs, agent, recurring | Run the skill copier-agent-workflow-doc-round: one unit of `backlog/recurring/review-docs.md`, the oldest *Last executed* first. |  |  |
-| [T-031 (Memory sweep)](tasks/t-031%20-%20Memory-sweep.md) | Recurring, due 2026-12-07 |  |  |  | 2026-12-02 | docs, agent, recurring | Run the skill copier-agent-workflow-memory-sweep: empty the auto-memory inbox (`/root/.claude/projects/-homeassistant-esphome-OneESP32ToRuleThemAll/memory/`) into the wikis, AGENTS.md, `dev/development.md` or a skill. |  |  |
+| [T-031 (Memory sweep)](tasks/t-031%20-%20Memory-sweep.md) | Recurring, due 2027-02-01 |  |  |  | 2026-12-02 | docs, agent, recurring | Run the skill copier-agent-workflow-memory-sweep: empty the auto-memory inbox (`/root/.claude/projects/-homeassistant-esphome-OneESP32ToRuleThemAll/memory/`) into the wikis, AGENTS.md, `dev/development.md` or a skill. |  |  |
 | [T-032 (Wiki cleanup)](tasks/t-032%20-%20Wiki-cleanup.md) | Recurring, due 2027-01-04 |  |  |  | 2026-12-02 | docs, agent, recurring | Run the skill copier-agent-workflow-wiki-cleanup on both wikis (`.wiki/` and `doc/ttf07c/.wiki/`): lint, orphans, broken links, stale claims. |  |  |
 | [T-033 (Backlog audit)](tasks/t-033%20-%20Backlog-audit.md) | Recurring, due 2027-01-11 |  |  |  | 2026-12-02 | docs, agent, recurring | Run the skill copier-agent-workflow-backlog-housekeeping in audit mode. |  |  |
 

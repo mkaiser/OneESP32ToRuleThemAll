@@ -16,9 +16,9 @@ dependencies: []
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Check that the daily COP with upstream's filtering still makes sense.
+Check that the daily COP still equals the day's heat divided by its electricity.
 
-Recurrent check: the daily COP with upstream's filtering (throttled, clamped to 1–10) still makes sense.
+The template (`yaml/templates/wp_cop.yaml`) clamps to 1–10 and publishes 5 s after the last of the two energy readings; compare some values with the recorder.
 
 Trigger: monthly (`due_date`; the old list gave no interval).
 <!-- SECTION:DESCRIPTION:END -->
